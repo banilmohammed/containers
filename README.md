@@ -9,6 +9,7 @@ Personal Dockerfiles for development environments, built by GitHub Actions and p
 | [python-dev](./environments/python-dev/) | General Python data science environment |
 | [r-research](./environments/r-research/) | R for general research work
 | [r-seurat](./environments/r-seurat/) | r-research + Seurat, for single-cell/spatial transcriptomics |
+| [mountpoint-s3](./environments/mountpoint-s3/) | Mounting S3 buckets via AWS Mountpoint, plus the AWS CLI |
 
 Each environment has its own README with the full package list and usage details.
 
