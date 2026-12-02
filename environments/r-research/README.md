@@ -113,8 +113,8 @@ Sample job script snippet:
 
 ```bash
 #!/bin/bash
-#$ -cwd
-#$ -l h_rt=01:00:00,h_data=8G
+#SBATCH --time=01:00:00
+#SBATCH --mem=8G
 
 apptainer exec r-research.sif Rscript my_analysis.R
 ```
