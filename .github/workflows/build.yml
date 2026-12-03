@@ -17,7 +17,6 @@ jobs:
       python-dev: ${{ steps.filter.outputs.python-dev }}
       r-research: ${{ steps.filter.outputs.r-research }}
       r-seurat: ${{ steps.filter.outputs.r-seurat }}
-      mountpoint-s3: ${{ steps.filter.outputs.mountpoint-s3 }}
     steps:
       - uses: actions/checkout@v7
       - uses: dorny/paths-filter@v4
@@ -30,8 +29,6 @@ jobs:
               - 'environments/r-research/**'
             r-seurat:
               - 'environments/r-seurat/**'
-            mountpoint-s3:
-              - 'environments/mountpoint-s3/**'
 
   python-dev:
     needs: changes
@@ -107,31 +104,6 @@ jobs:
       - uses: docker/build-push-action@v7
         with:
           context: environments/r-seurat
-          platforms: linux/amd64
-          push: true
-          tags: ${{ steps.meta.outputs.tags }}
-
-  mountpoint-s3:
-    needs: changes
-    if: needs.changes.outputs.mountpoint-s3 == 'true'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: docker/login-action@v4
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: docker/metadata-action@v6
-        id: meta
-        with:
-          images: ghcr.io/${{ github.repository_owner }}/mountpoint-s3
-          tags: |
-            type=raw,value=latest
-            type=sha,format=short
-      - uses: docker/build-push-action@v7
-        with:
-          context: environments/mountpoint-s3
           platforms: linux/amd64
           push: true
           tags: ${{ steps.meta.outputs.tags }}
